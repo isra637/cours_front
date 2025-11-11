@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCode - Robotics · IoT · AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card-dark: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-card: linear-gradient(135deg, #3b82f6 0%, #f97316 100%);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg-dark: #ffffff;
+            --bg-card-dark: #f5f5f5;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-card);
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-pills {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pill {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pill:hover {
+            background: var(--border-color);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--border-color);
+        }
+
+        .theme-icon {
+            font-size: 1rem;
+        }
+
+        .admin-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .admin-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-button:hover {
+            background: var(--border-color);
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 3rem 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--bg-card-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-header {
+            height: 180px;
+            background: var(--gradient-card);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .course-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .shape {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .shape-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+        }
+
+        .shape-rect {
+            width: 60px;
+            height: 80px;
+            border-radius: 8px;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .course-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .feature-pills {
+                flex-wrap: wrap;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-box"></div>
+                <span class="logo-text">EduCode</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Paths</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="feature-pills">
+                    <button class="pill">Hands-on labs</button>
+                    <button class="pill">Project-based</button>
+                    <button class="pill">Certificates</button>
+                </div>
+                <a href="admin-dashboard.html" class="admin-button">
+                    <span>⚙️</span>
+                    <span>Admin Dashboard</span>
+                </a>
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">💡</span>
+                    <span>Light / Dark</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">
+                <span class="gradient-text">Robotics</span> · <span>IoT</span> · <span class="gradient-text">Artificial
+                    Intelligence</span>
+            </h1>
+            <p class="hero-description">
+                Learn applied robotics, connected devices, and machine intelligence with interactive labs, guided
+                projects, and structured learning paths inspired by W3Schools and Coursera – now with a light/dark mode.
+            </p>
+            <div class="hero-buttons">
+                <button class="hero-button">Beginner → Advanced</button>
+                <button class="hero-button">Project Portfolio</button>
+                <button class="hero-button">Hands-on Hardware</button>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses-section">
+            <div class="courses-grid" id="courses-container">
+                <!-- Course 1: Robotics -->
+                <div class="course-card" data-course-id="1">
+                    <div class="course-header">
+                        <div class="course-shapes">
+                            <div class="shape shape-circle"></div>
+                            <div class="shape shape-rect"></div>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Robotics: From Mechanics to Control</h3>
+                        <p class="course-description">
+                            Learn robot kinematics, sensors, actuators, and control systems. Build physical robots using
+                            step-by-step labs, simulate behaviors, and program autonomy with ROS-compatible examples.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Course 2: IoT -->
+                <div class="course-card" data-course-id="2">
+                    <div class="course-header">
+                        <div class="course-shapes">
+                            <div class="shape shape-rect"></div>
+                            <div class="shape shape-circle"></div>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">IoT: Connected Devices & Edge Systems</h3>
+                        <p class="course-description">
+                            Design and deploy sensors, gateways, and edge software. Learn MQTT, low-power networking,
+                            security best-practices, and build real-world applications with Arduino, Raspberry Pi, and
+                            ESP32.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Course 3: AI -->
+                <div class="course-card" data-course-id="3">
+                    <div class="course-header">
+                        <div class="course-shapes">
+                            <div class="shape shape-circle"></div>
+                            <div class="shape shape-circle"></div>
+                            <div class="shape shape-rect"></div>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">AI: Models, Data & Deployment</h3>
+                        <p class="course-description">
+                            Understand machine learning fundamentals, neural networks, model evaluation, and deployment.
+                            Build pipelines from data collection to inference on edge and cloud using Python and modern
+                            ML frameworks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /**
+         * MODÈLE - Gestion des données des cours
+         */
+        class CourseModel {
+            constructor() {
+                this.courses = this.extractCoursesFromView();
+            }
+
+            extractCoursesFromView() {
+                const cards = document.querySelectorAll('.course-card');
+                const courses = [];
+
+                cards.forEach(card => {
+                    const id = parseInt(card.getAttribute('data-course-id'));
+                    const title = card.querySelector('.course-title').textContent;
+                    const description = card.querySelector('.course-description').textContent;
+
+                    courses.push({
+                        id,
+                        title,
+                        description
+                    });
+                });
+
+                return courses;
+            }
+
+            getAllCourses() {
+                return this.courses;
+            }
+
+            getCourseById(id) {
+                return this.courses.find(course => course.id === id) || null;
+            }
+        }
+
+        /**
+         * VUE - Gestion de l'affichage
+         */
+        class CourseView {
+            constructor() {
+                this.container = document.getElementById('courses-container');
+            }
+
+            bindCourseCardClick(callback) {
+                if (!this.container) return;
+
+                this.container.addEventListener('click', (e) => {
+                    const card = e.target.closest('.course-card');
+                    if (card) {
+                        const courseId = parseInt(card.getAttribute('data-course-id'));
+                        callback(courseId);
+                    }
+                });
+            }
+
+            toggleTheme(isDark) {
+                document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                const themeToggle = document.getElementById('themeToggle');
+                if (themeToggle) {
+                    const icon = themeToggle.querySelector('.theme-icon');
+                    const text = themeToggle.querySelector('span:last-child');
+                    if (icon && text) {
+                        icon.textContent = isDark ? '💡' : '🌙';
+                        text.textContent = isDark ? 'Light / Dark' : 'Dark / Light';
+                    }
+                }
+            }
+        }
+
+        /**
+         * CONTRÔLEUR - Logique métier
+         */
+        class CourseController {
+            constructor(model, view) {
+                this.model = model;
+                this.view = view;
+                this.currentTheme = 'dark';
+                this.init();
+            }
+
+            init() {
+                // Lie les événements des cartes
+                this.view.bindCourseCardClick((courseId) => {
+                    this.handleCourseCardClick(courseId);
+                });
+
+                // Gère le toggle du thème
+                const themeToggle = document.getElementById('themeToggle');
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', () => {
+                        this.toggleTheme();
+                    });
+                }
+
+                console.log('Application MVC initialisée avec succès!');
+                console.log('Cours disponibles:', this.model.getAllCourses());
+            }
+
+            handleCourseCardClick(courseId) {
+                const course = this.model.getCourseById(courseId);
+                if (course) {
+                    console.log('Carte de cours cliquée:', course);
+                }
+            }
+
+            toggleTheme() {
+                this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
+                this.view.toggleTheme(this.currentTheme === 'dark');
+                // Sauvegarder la préférence
+                localStorage.setItem('theme', this.currentTheme);
+            }
+        }
+
+        // Initialisation de l'application MVC
+        document.addEventListener('DOMContentLoaded', () => {
+            const model = new CourseModel();
+            const view = new CourseView();
+            const controller = new CourseController(model, view);
+
+            // Restaurer le thème sauvegardé
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                controller.toggleTheme();
+            }
+
+            // Exposer le contrôleur globalement pour le débogage
+            window.courseController = controller;
+        });
+    </script>
+</body>
+
+</html>
