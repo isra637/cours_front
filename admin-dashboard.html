@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - EduCode</title>
+    <title>TechEdu - Admin Dashboard</title>
     <style>
         * {
             margin: 0;
@@ -12,27 +13,18 @@
         }
 
         :root {
-            --bg-dark: #0f0f0f;
-            --bg-card-dark: #1a1a1a;
-            --bg-card-hover: #252525;
+            --sidebar-bg: #1a1f2e;
+            --main-bg: #0f1419;
+            --card-bg: #1a2332;
             --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-card: linear-gradient(135deg, #3b82f6 0%, #f97316 100%);
+            --text-secondary: #a0aec0;
+            --accent-blue: #60a5fa;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-purple: #a78bfa;
+            --accent-orange: #f97316;
+            --active-bg: rgba(96, 165, 250, 0.1);
             --border-color: rgba(255, 255, 255, 0.1);
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --info: #3b82f6;
-        }
-
-        [data-theme="light"] {
-            --bg-dark: #ffffff;
-            --bg-card-dark: #f5f5f5;
-            --bg-card-hover: #e5e5e5;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --border-color: rgba(0, 0, 0, 0.1);
         }
 
         body {
@@ -41,170 +33,278 @@
                 sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            background-color: var(--bg-dark);
+            background-color: var(--main-bg);
             color: var(--text-primary);
             min-height: 100vh;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Header */
-        .header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 0;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 2rem;
         }
 
-        .logo-container {
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
             display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
         }
 
-        .logo-box {
-            width: 40px;
-            height: 40px;
-            background: var(--gradient-card);
-            border-radius: 8px;
-        }
-
-        .logo-text {
+        .logo {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
         }
 
-        .header-right {
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .user-profile {
             display: flex;
             align-items: center;
             gap: 1rem;
+            padding: 1rem;
+            background: rgba(96, 165, 250, 0.1);
+            border-radius: 12px;
+            margin-bottom: 2rem;
         }
 
-        .back-button {
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-blue);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background: transparent;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
             color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .user-role {
             font-size: 0.875rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
+            color: var(--text-secondary);
         }
 
-        .back-button:hover {
-            background: var(--border-color);
+        .nav-menu {
+            list-style: none;
+            flex: 1;
         }
 
-        .theme-toggle {
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .nav-link.active {
+            background: var(--active-bg);
+            color: var(--accent-blue);
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: transparent;
-            color: var(--text-primary);
+            color: var(--text-secondary);
             font-size: 0.875rem;
             cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .theme-toggle:hover {
-            background: var(--border-color);
+        .btn:hover {
+            background: var(--card-bg);
+            color: var(--text-primary);
         }
 
-        /* Dashboard Title */
-        .dashboard-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 2rem;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
         }
 
-        /* Stats Grid */
-        .stats-grid {
+        .btn-primary:hover {
+            background: #4a90e2;
+            border-color: #4a90e2;
+        }
+
+        /* Metrics Cards */
+        .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
 
-        .stat-card {
-            background: var(--bg-card-dark);
+        .metric-card {
+            background: var(--card-bg);
             border-radius: 12px;
             padding: 1.5rem;
             border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
         }
 
-        .stat-card:hover {
-            transform: translateY(-4px);
-            background: var(--bg-card-hover);
-        }
-
-        .stat-header {
+        .metric-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             margin-bottom: 1rem;
         }
 
-        .stat-label {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        .stat-icon {
+        .metric-icon {
             font-size: 1.5rem;
         }
 
-        .stat-value {
+        .metric-change {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .metric-change.positive {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+        }
+
+        .metric-change.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
             font-size: 2rem;
             font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .action-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .action-label {
+            font-size: 0.875rem;
             color: var(--text-primary);
+            font-weight: 500;
         }
 
-        .stat-change {
-            font-size: 0.75rem;
-            margin-top: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
-
-        .stat-change.positive {
-            color: var(--success);
-        }
-
-        .stat-change.negative {
-            color: var(--danger);
-        }
-
-        /* Main Content Grid */
+        /* Content Grid */
         .content-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 2rem;
-            margin-bottom: 2rem;
         }
 
         .section-card {
-            background: var(--bg-card-dark);
+            background: var(--card-bg);
             border-radius: 12px;
             padding: 1.5rem;
             border: 1px solid var(--border-color);
@@ -218,112 +318,56 @@
         }
 
         .section-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .btn {
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            border: none;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: var(--gradient-primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        /* Courses Table */
-        .courses-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .courses-table th {
-            text-align: left;
-            padding: 0.75rem;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            font-weight: 600;
-        }
-
-        .courses-table td {
-            padding: 1rem 0.75rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .courses-table tr:hover {
-            background: var(--bg-card-hover);
-        }
-
-        .course-name {
+            font-size: 1.125rem;
             font-weight: 600;
             color: var(--text-primary);
         }
 
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .badge-success {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--success);
-        }
-
-        .badge-warning {
-            background: rgba(245, 158, 11, 0.2);
-            color: var(--warning);
-        }
-
-        .badge-danger {
-            background: rgba(239, 68, 68, 0.2);
-            color: var(--danger);
-        }
-
-        .action-buttons {
+        .time-filters {
             display: flex;
             gap: 0.5rem;
         }
 
-        .btn-icon {
-            padding: 0.5rem;
+        .time-filter {
+            padding: 0.375rem 0.75rem;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             background: transparent;
-            color: var(--text-primary);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .btn-icon:hover {
-            background: var(--border-color);
+        .time-filter:hover,
+        .time-filter.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
         }
 
-        /* Recent Activity */
+        .chart-placeholder {
+            height: 300px;
+            background: rgba(96, 165, 250, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border: 1px dashed var(--border-color);
+        }
+
         .activity-list {
             list-style: none;
         }
 
         .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
             padding: 1rem 0;
             border-bottom: 1px solid var(--border-color);
-            display: flex;
-            gap: 1rem;
         }
 
         .activity-item:last-child {
@@ -333,8 +377,7 @@
         .activity-icon {
             width: 40px;
             height: 40px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -357,67 +400,36 @@
             font-size: 0.75rem;
         }
 
-        /* Quick Actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        .action-card {
-            background: var(--bg-card-hover);
-            border-radius: 8px;
-            padding: 1rem;
-            border: 1px solid var(--border-color);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .action-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--info);
-        }
-
-        .action-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .action-label {
-            font-size: 0.875rem;
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
         /* Responsive */
         @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             .content-grid {
                 grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 768px) {
-            .container {
-                padding: 0 1rem;
+            .main-content {
+                padding: 1rem;
             }
 
-            .header {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: flex-start;
-            }
-
-            .header-right {
-                width: 100%;
-                justify-content: space-between;
-            }
-
-            .dashboard-title {
-                font-size: 2rem;
-            }
-
-            .stats-grid {
+            .metrics-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -427,207 +439,228 @@
         }
     </style>
 </head>
-<body data-theme="dark">
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo-container">
-                <div class="logo-box"></div>
-                <span class="logo-text">EduCode Admin</span>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">TechEdu</a>
+
+        <div class="user-profile">
+            <div class="user-avatar">AD</div>
+            <div class="user-info">
+                <div class="user-name">Admin User</div>
+                <div class="user-role">Administrator</div>
             </div>
-            <div class="header-right">
-                <a href="index.html" class="back-button">
-                    <span>←</span>
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">✅</span>
+                        <span>Enrollments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">💰</span>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">📈</span>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">💬</span>
+                        <span>Messages</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        <span>Back to Home</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Dashboard Overview</h1>
+            <p class="dashboard-subtitle">Welcome back! Here's what's happening with your platform today.</p>
+        </div>
+
+        <div class="header-actions">
+            <div>
+                <a href="index.html" class="btn"
+                    style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <span>🏠</span>
                     <span>Back to Home</span>
                 </a>
-                <button class="theme-toggle" id="themeToggle">
-                    <span class="theme-icon">💡</span>
-                    <span>Light / Dark</span>
+            </div>
+            <div class="header-buttons">
+                <button class="btn">
+                    <span>📅</span>
+                    <span>Last 30 Days</span>
+                </button>
+                <button class="btn btn-primary">
+                    <span>⬇️</span>
+                    <span>Export Report</span>
                 </button>
             </div>
-        </header>
+        </div>
 
-        <!-- Dashboard Title -->
-        <h1 class="dashboard-title">Admin Dashboard</h1>
-
-        <!-- Stats Grid -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-header">
-                    <span class="stat-label">Total Courses</span>
-                    <span class="stat-icon">📚</span>
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="color: var(--accent-purple);">👥</div>
+                    <span class="metric-change positive">+12.5%</span>
                 </div>
-                <div class="stat-value" id="totalCourses">3</div>
-                <div class="stat-change positive">
-                    <span>↑</span>
-                    <span>+2 this month</span>
-                </div>
+                <div class="metric-label">Total Users</div>
+                <div class="metric-value">10,234</div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-header">
-                    <span class="stat-label">Total Students</span>
-                    <span class="stat-icon">👥</span>
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">📚</div>
+                    <span class="metric-change positive">+8.2%</span>
                 </div>
-                <div class="stat-value" id="totalStudents">4,590</div>
-                <div class="stat-change positive">
-                    <span>↑</span>
-                    <span>+12% from last month</span>
-                </div>
+                <div class="metric-label">Active Courses</div>
+                <div class="metric-value">156</div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-header">
-                    <span class="stat-label">Active Users</span>
-                    <span class="stat-icon">👤</span>
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="color: var(--accent-green);">✅</div>
+                    <span class="metric-change positive">+23.1%</span>
                 </div>
-                <div class="stat-value" id="activeUsers">1,234</div>
-                <div class="stat-change positive">
-                    <span>↑</span>
-                    <span>+5% from last week</span>
-                </div>
+                <div class="metric-label">Enrollments</div>
+                <div class="metric-value">45,678</div>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-header">
-                    <span class="stat-label">Completion Rate</span>
-                    <span class="stat-icon">✅</span>
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon" style="color: var(--accent-orange);">💰</div>
+                    <span class="metric-change negative">-3.4%</span>
                 </div>
-                <div class="stat-value" id="completionRate">87%</div>
-                <div class="stat-change positive">
-                    <span>↑</span>
-                    <span>+3% improvement</span>
-                </div>
+                <div class="metric-label">Revenue</div>
+                <div class="metric-value">$234K</div>
             </div>
         </div>
 
-        <!-- Main Content -->
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card" onclick="addCourse()">
+                <div class="action-icon" style="color: var(--accent-purple);">➕</div>
+                <div class="action-label">Add Course</div>
+            </div>
+            <div class="action-card" onclick="addUser()">
+                <div class="action-icon" style="color: var(--accent-purple);">👤</div>
+                <div class="action-label">Add User</div>
+            </div>
+            <div class="action-card" onclick="sendEmail()">
+                <div class="action-icon" style="color: var(--accent-blue);">✉️</div>
+                <div class="action-label">Send Email</div>
+            </div>
+            <div class="action-card" onclick="viewReports()">
+                <div class="action-icon">📊</div>
+                <div class="action-label">View Reports</div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
         <div class="content-grid">
-            <!-- Courses Management -->
+            <!-- Revenue & Enrollments Chart -->
             <div class="section-card">
                 <div class="section-header">
-                    <h2 class="section-title">Courses Management</h2>
-                    <button class="btn btn-primary" onclick="addNewCourse()">+ Add Course</button>
+                    <h2 class="section-title">Revenue & Enrollments</h2>
+                    <div class="time-filters">
+                        <button class="time-filter active">7D</button>
+                        <button class="time-filter">30D</button>
+                        <button class="time-filter">90D</button>
+                        <button class="time-filter">1Y</button>
+                    </div>
                 </div>
-                <table class="courses-table">
-                    <thead>
-                        <tr>
-                            <th>Course Name</th>
-                            <th>Status</th>
-                            <th>Students</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="coursesTableBody">
-                        <tr>
-                            <td>
-                                <div class="course-name">Robotics: From Mechanics to Control</div>
-                            </td>
-                            <td><span class="badge badge-success">Active</span></td>
-                            <td>1,250</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button class="btn-icon" onclick="editCourse(1)">✏️</button>
-                                    <button class="btn-icon" onclick="deleteCourse(1)">🗑️</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="course-name">IoT: Connected Devices & Edge Systems</div>
-                            </td>
-                            <td><span class="badge badge-success">Active</span></td>
-                            <td>890</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button class="btn-icon" onclick="editCourse(2)">✏️</button>
-                                    <button class="btn-icon" onclick="deleteCourse(2)">🗑️</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="course-name">AI: Models, Data & Deployment</div>
-                            </td>
-                            <td><span class="badge badge-warning">Draft</span></td>
-                            <td>2,450</td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button class="btn-icon" onclick="editCourse(3)">✏️</button>
-                                    <button class="btn-icon" onclick="deleteCourse(3)">🗑️</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="chart-placeholder">
+                    Chart visualization would appear here
+                </div>
             </div>
 
-            <!-- Sidebar -->
-            <div>
-                <!-- Recent Activity -->
-                <div class="section-card" style="margin-bottom: 2rem;">
-                    <div class="section-header">
-                        <h2 class="section-title">Recent Activity</h2>
-                    </div>
-                    <ul class="activity-list">
-                        <li class="activity-item">
-                            <div class="activity-icon">👤</div>
-                            <div class="activity-content">
-                                <div class="activity-text">New student enrolled in Robotics course</div>
-                                <div class="activity-time">2 minutes ago</div>
-                            </div>
-                        </li>
-                        <li class="activity-item">
-                            <div class="activity-icon">📝</div>
-                            <div class="activity-content">
-                                <div class="activity-text">Course "AI: Models" updated</div>
-                                <div class="activity-time">1 hour ago</div>
-                            </div>
-                        </li>
-                        <li class="activity-item">
-                            <div class="activity-icon">✅</div>
-                            <div class="activity-content">
-                                <div class="activity-text">5 students completed IoT course</div>
-                                <div class="activity-time">3 hours ago</div>
-                            </div>
-                        </li>
-                        <li class="activity-item">
-                            <div class="activity-icon">➕</div>
-                            <div class="activity-content">
-                                <div class="activity-text">New course added: "Machine Learning Basics"</div>
-                                <div class="activity-time">1 day ago</div>
-                            </div>
-                        </li>
-                    </ul>
+            <!-- Recent Activity -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Activity</h2>
                 </div>
-
-                <!-- Quick Actions -->
-                <div class="section-card">
-                    <div class="section-header">
-                        <h2 class="section-title">Quick Actions</h2>
-                    </div>
-                    <div class="quick-actions">
-                        <div class="action-card" onclick="addNewCourse()">
-                            <div class="action-icon">➕</div>
-                            <div class="action-label">Add Course</div>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon"
+                            style="background: rgba(167, 139, 250, 0.2); color: var(--accent-purple);">👤</div>
+                        <div class="activity-content">
+                            <div class="activity-text">New user registration</div>
+                            <div class="activity-time">2 minutes ago</div>
                         </div>
-                        <div class="action-card" onclick="viewStudents()">
-                            <div class="action-icon">👥</div>
-                            <div class="action-label">View Students</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon"
+                            style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green);">📚</div>
+                        <div class="activity-content">
+                            <div class="activity-text">Course completed</div>
+                            <div class="activity-time">15 minutes ago</div>
                         </div>
-                        <div class="action-card" onclick="viewAnalytics()">
-                            <div class="action-icon">📊</div>
-                            <div class="action-label">Analytics</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon"
+                            style="background: rgba(249, 115, 22, 0.2); color: var(--accent-orange);">💰</div>
+                        <div class="activity-content">
+                            <div class="activity-text">Payment received</div>
+                            <div class="activity-time">1 hour ago</div>
                         </div>
-                        <div class="action-card" onclick="viewSettings()">
-                            <div class="action-icon">⚙️</div>
-                            <div class="action-label">Settings</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon"
+                            style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green);">✅</div>
+                        <div class="activity-content">
+                            <div class="activity-text">New enrollment</div>
+                            <div class="activity-time">2 hours ago</div>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon"
+                            style="background: rgba(96, 165, 250, 0.2); color: var(--accent-blue);">✉️</div>
+                        <div class="activity-content">
+                            <div class="activity-text">Email campaign sent</div>
+                            <div class="activity-time">3 hours ago</div>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </div>
-    </div>
+    </main>
 
     <script>
         /**
@@ -636,19 +669,15 @@
         class AdminModel {
             constructor() {
                 this.stats = {
-                    totalCourses: 3,
-                    totalStudents: 4590,
-                    activeUsers: 1234,
-                    completionRate: 87
+                    totalUsers: 10234,
+                    activeCourses: 156,
+                    enrollments: 45678,
+                    revenue: 234000
                 };
             }
 
             getStats() {
                 return this.stats;
-            }
-
-            updateStats(newStats) {
-                this.stats = { ...this.stats, ...newStats };
             }
         }
 
@@ -657,40 +686,28 @@
          */
         class AdminView {
             constructor() {
-                this.statsElements = {
-                    totalCourses: document.getElementById('totalCourses'),
-                    totalStudents: document.getElementById('totalStudents'),
-                    activeUsers: document.getElementById('activeUsers'),
-                    completionRate: document.getElementById('completionRate')
-                };
+                this.initEventListeners();
             }
 
-            updateStats(stats) {
-                if (this.statsElements.totalCourses) {
-                    this.statsElements.totalCourses.textContent = stats.totalCourses;
-                }
-                if (this.statsElements.totalStudents) {
-                    this.statsElements.totalStudents.textContent = stats.totalStudents.toLocaleString();
-                }
-                if (this.statsElements.activeUsers) {
-                    this.statsElements.activeUsers.textContent = stats.activeUsers.toLocaleString();
-                }
-                if (this.statsElements.completionRate) {
-                    this.statsElements.completionRate.textContent = stats.completionRate + '%';
-                }
-            }
+            initEventListeners() {
+                // Navigation active state
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    });
+                });
 
-            toggleTheme(isDark) {
-                document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
-                const themeToggle = document.getElementById('themeToggle');
-                if (themeToggle) {
-                    const icon = themeToggle.querySelector('.theme-icon');
-                    const text = themeToggle.querySelector('span:last-child');
-                    if (icon && text) {
-                        icon.textContent = isDark ? '💡' : '🌙';
-                        text.textContent = isDark ? 'Light / Dark' : 'Dark / Light';
-                    }
-                }
+                // Time filters
+                const timeFilters = document.querySelectorAll('.time-filter');
+                timeFilters.forEach(filter => {
+                    filter.addEventListener('click', () => {
+                        timeFilters.forEach(f => f.classList.remove('active'));
+                        filter.classList.add('active');
+                    });
+                });
             }
         }
 
@@ -701,63 +718,29 @@
             constructor(model, view) {
                 this.model = model;
                 this.view = view;
-                this.currentTheme = 'dark';
                 this.init();
             }
 
             init() {
-                // Afficher les stats
-                this.view.updateStats(this.model.getStats());
-
-                // Gère le toggle du thème
-                const themeToggle = document.getElementById('themeToggle');
-                if (themeToggle) {
-                    themeToggle.addEventListener('click', () => {
-                        this.toggleTheme();
-                    });
-                }
-
-                // Restaurer le thème sauvegardé
-                const savedTheme = localStorage.getItem('theme') || 'dark';
-                if (savedTheme === 'light') {
-                    this.toggleTheme();
-                }
-
                 console.log('Admin Dashboard MVC initialisé avec succès!');
-            }
-
-            toggleTheme() {
-                this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
-                this.view.toggleTheme(this.currentTheme === 'dark');
-                localStorage.setItem('theme', this.currentTheme);
             }
         }
 
         // Fonctions globales pour les actions
-        function addNewCourse() {
-            alert('Fonctionnalité: Ajouter un nouveau cours\n\nCette fonctionnalité sera implémentée pour ajouter de nouveaux cours au système.');
+        function addCourse() {
+            alert('Fonctionnalité: Ajouter un nouveau cours');
         }
 
-        function editCourse(id) {
-            alert(`Fonctionnalité: Modifier le cours #${id}\n\nCette fonctionnalité permettra de modifier les détails du cours.`);
+        function addUser() {
+            alert('Fonctionnalité: Ajouter un nouvel utilisateur');
         }
 
-        function deleteCourse(id) {
-            if (confirm(`Êtes-vous sûr de vouloir supprimer le cours #${id} ?`)) {
-                alert(`Cours #${id} supprimé avec succès!`);
-            }
+        function sendEmail() {
+            alert('Fonctionnalité: Envoyer un email');
         }
 
-        function viewStudents() {
-            alert('Fonctionnalité: Voir tous les étudiants\n\nCette fonctionnalité affichera la liste complète des étudiants.');
-        }
-
-        function viewAnalytics() {
-            alert('Fonctionnalité: Analytics\n\nCette fonctionnalité affichera les statistiques détaillées et les graphiques.');
-        }
-
-        function viewSettings() {
-            alert('Fonctionnalité: Paramètres\n\nCette fonctionnalité permettra de configurer les paramètres de l\'administration.');
+        function viewReports() {
+            alert('Fonctionnalité: Voir les rapports');
         }
 
         // Initialisation de l'application MVC
@@ -766,9 +749,9 @@
             const view = new AdminView();
             const controller = new AdminController(model, view);
 
-            // Exposer le contrôleur globalement pour le débogage
             window.adminController = controller;
         });
     </script>
 </body>
+
 </html>
